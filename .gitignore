@@ -18,3 +18,7 @@ go.work.sum
 .idea/
 .DS_Store
 Thumbs.db
+
+# Site React (Vite)
+site/node_modules/
+site/dist/

@@ -1,12 +1,13 @@
 # Go-lang
 
-Repositório de estudos e prática da linguagem **Go (Golang)**, organizado de forma progressiva — desde os fundamentos da linguagem até a estruturação de módulos, consumo de APIs REST e um projeto prático de terminal (TUI).
+Repositório de estudos e prática da linguagem **Go (Golang)**, organizado de forma progressiva — desde os fundamentos da linguagem até a estruturação de módulos, consumo de APIs REST, um projeto prático de terminal (TUI) e um site interativo em React publicado no GitHub Pages.
 
 ## Pré-requisitos
 
 - [Go](https://go.dev/dl/) `1.21` ou superior instalado e configurado no `PATH`
+- [Node.js](https://nodejs.org/) `20+` (opcional, apenas para rodar o site interativo localmente)
 
-Para verificar a instalação:
+Para verificar a instalação do Go:
 
 ```bash
 go version
@@ -15,133 +16,157 @@ go version
 ## Estrutura do repositório
 
 ```text
-Go-lang/
-├── 01-introducao/
-│   ├── basico/
-│   │   └── main.go
-│   ├── variaveis/
-│   │   └── variaveis.go
-│   ├── condicoes/
-│   │   └── condicoes.go
-│   ├── repeticao/
-│   │   └── repeticao.go
-│   ├── funcoes/
-│   │   └── funcoes.go
-│   └── calculadora/
-│       └── calculadora.go
-├── 02-structs-e-ponteiros/
-│   ├── struct/
-│   │   └── struct.go
-│   └── ponteiro/
-│       └── ponteiro.go
-├── 03-oop-go/
-│   ├── metodo/
-│   │   └── metodo.go
-│   └── interfaces/
-│       └── interfaces.go
-├── 04-get-e-api/
-│   └── api.go
-├── 05-json/
-│   └── json.go
-├── 06-organizacao/
-│   ├── go.mod
-│   ├── main.go
-│   ├── internal/
-│   │   └── domain/
-│   │       └── users.go
-│   └── pkg/
-│       └── web/
-│           └── users.go
-├── projetos/
-│   └── jogo-clicker/
-│       ├── go.mod
-│       ├── go.sum
-│       └── clicker.go
+Go-Lang/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── conteudos/
+│   ├── 01-introducao/
+│   │   ├── basico/
+│   │   │   └── main.go
+│   │   ├── variaveis/
+│   │   │   └── variaveis.go
+│   │   ├── condicoes/
+│   │   │   └── condicoes.go
+│   │   ├── repeticao/
+│   │   │   └── repeticao.go
+│   │   ├── funcoes/
+│   │   │   └── funcoes.go
+│   │   └── calculadora/
+│   │       └── calculadora.go
+│   ├── 02-structs-e-ponteiros/
+│   │   ├── struct/
+│   │   │   └── struct.go
+│   │   └── ponteiro/
+│   │       └── ponteiro.go
+│   ├── 03-oop-go/
+│   │   ├── metodo/
+│   │   │   └── metodo.go
+│   │   └── interfaces/
+│   │       └── interfaces.go
+│   ├── 04-get-e-api/
+│   │   └── api.go
+│   ├── 05-json/
+│   │   └── json.go
+│   ├── 06-organizacao/
+│   │   ├── go.mod
+│   │   ├── main.go
+│   │   ├── internal/
+│   │   │   └── domain/
+│   │   │       └── users.go
+│   │   └── pkg/
+│   │       └── web/
+│   │           └── users.go
+│   └── projetos/
+│       └── jogo-clicker/
+│           ├── go.mod
+│           ├── go.sum
+│           └── clicker.go
+├── site/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
 ├── .gitignore
 └── README.md
 ```
 
-## Módulos e conteúdos
+## Módulos e conteúdos (`conteudos/`)
 
-### 1. Introdução (`01-introducao/`)
+### 1. Introdução (`conteudos/01-introducao/`)
 
 Fundamentos básicos da sintaxe em Go (cada exemplo em seu próprio pacote `main`):
 
 | Arquivo | Descrição |
 | --- | --- |
-| [`basico/main.go`](01-introducao/basico/main.go) | Laço `for` com condição de parada (`break`) e chamada de função (`DizBomdia`) |
-| [`variaveis/variaveis.go`](01-introducao/variaveis/variaveis.go) | Declaração de variáveis (`var`, `:=`), constantes (`const`) e formatação com `fmt.Printf` |
-| [`condicoes/condicoes.go`](01-introducao/condicoes/condicoes.go) | Estruturas condicionais `if`, `else if` e `else` |
-| [`repeticao/repeticao.go`](01-introducao/repeticao/repeticao.go) | Laços `for` tradicionais, `for range` e uso de slices |
-| [`funcoes/funcoes.go`](01-introducao/funcoes/funcoes.go) | Funções com parâmetros, múltiplos retornos e escopo de variáveis |
-| [`calculadora/calculadora.go`](01-introducao/calculadora/calculadora.go) | Calculadora interativa via terminal usando `fmt.Scanln` e `switch` |
+| [`basico/main.go`](conteudos/01-introducao/basico/main.go) | Laço `for` com condição de parada (`break`) e chamada de função (`DizBomdia`) |
+| [`variaveis/variaveis.go`](conteudos/01-introducao/variaveis/variaveis.go) | Declaração de variáveis (`var`, `:=`), constantes (`const`) e formatação com `fmt.Printf` |
+| [`condicoes/condicoes.go`](conteudos/01-introducao/condicoes/condicoes.go) | Estruturas condicionais `if`, `else if` e `else` |
+| [`repeticao/repeticao.go`](conteudos/01-introducao/repeticao/repeticao.go) | Laços `for` tradicionais, `for range` e uso de slices |
+| [`funcoes/funcoes.go`](conteudos/01-introducao/funcoes/funcoes.go) | Funções com parâmetros, múltiplos retornos e escopo de variáveis |
+| [`calculadora/calculadora.go`](conteudos/01-introducao/calculadora/calculadora.go) | Calculadora interativa via terminal usando `fmt.Scanln` e `switch` |
 
-### 2. Structs e Ponteiros (`02-structs-e-ponteiros/`)
-
-| Arquivo | Descrição |
-| --- | --- |
-| [`struct/struct.go`](02-structs-e-ponteiros/struct/struct.go) | Definição da struct `Pessoa`, função construtora `NewUser` e slices de structs |
-| [`ponteiro/ponteiro.go`](02-structs-e-ponteiros/ponteiro/ponteiro.go) | Passagem de ponteiros (`*int` e `&`) para alterar valores em memória na função `HappyBirth` |
-
-### 3. Orientação a Objetos em Go (`03-oop-go/`)
+### 2. Structs e Ponteiros (`conteudos/02-structs-e-ponteiros/`)
 
 | Arquivo | Descrição |
 | --- | --- |
-| [`metodo/metodo.go`](03-oop-go/metodo/metodo.go) | Métodos com ponteiro receptor (`*Site`) para modificar campos de uma struct |
-| [`interfaces/interfaces.go`](03-oop-go/interfaces/interfaces.go) | Definição e implementação da interface `Humano` com as structs `Pessoa` e `Robo` |
+| [`struct/struct.go`](conteudos/02-structs-e-ponteiros/struct/struct.go) | Definição da struct `Pessoa`, função construtora `NewUser` e slices de structs |
+| [`ponteiro/ponteiro.go`](conteudos/02-structs-e-ponteiros/ponteiro/ponteiro.go) | Passagem de ponteiros (`*int` e `&`) para alterar valores em memória na função `HappyBirth` |
 
-### 4. Requisições HTTP e APIs (`04-get-e-api/`)
-
-| Arquivo | Descrição |
-| --- | --- |
-| [`api.go`](04-get-e-api/api.go) | Requisição `HTTP GET` usando `net/http` e leitura do corpo da resposta com `io.ReadAll` |
-
-### 5. Manipulação de JSON (`05-json/`)
+### 3. Orientação a Objetos em Go (`conteudos/03-oop-go/`)
 
 | Arquivo | Descrição |
 | --- | --- |
-| [`json.go`](05-json/json.go) | Consumo de API REST e desserialização de JSON para structs Go usando `encoding/json` (`json.Unmarshal`) |
+| [`metodo/metodo.go`](conteudos/03-oop-go/metodo/metodo.go) | Métodos com ponteiro receptor (`*Site`) para modificar campos de uma struct |
+| [`interfaces/interfaces.go`](conteudos/03-oop-go/interfaces/interfaces.go) | Definição e implementação da interface `Humano` com as structs `Pessoa` e `Robo` |
 
-### 6. Organização de Projetos (`06-organizacao/`)
+### 4. Requisições HTTP e APIs (`conteudos/04-get-e-api/`)
+
+| Arquivo | Descrição |
+| --- | --- |
+| [`api.go`](conteudos/04-get-e-api/api.go) | Requisição `HTTP GET` usando `net/http` e leitura do corpo da resposta com `io.ReadAll` |
+
+### 5. Manipulação de JSON (`conteudos/05-json/`)
+
+| Arquivo | Descrição |
+| --- | --- |
+| [`json.go`](conteudos/05-json/json.go) | Consumo de API REST e desserialização de JSON para structs Go usando `encoding/json` (`json.Unmarshal`) |
+
+### 6. Organização de Projetos (`conteudos/06-organizacao/`)
 
 Exemplo de aplicação modularizada seguindo convenções de diretórios Go (`internal/` e `pkg/`):
 
-- [`go.mod`](06-organizacao/go.mod): definição do módulo `Consumer`
-- [`main.go`](06-organizacao/main.go): ponto de entrada que consome o pacote `web` e lista os usuários
-- [`internal/domain/users.go`](06-organizacao/internal/domain/users.go): definição da struct de domínio `Users`
-- [`pkg/web/users.go`](06-organizacao/pkg/web/users.go): função `GetUsers()` responsável pela requisição HTTP e conversão JSON
+- [`go.mod`](conteudos/06-organizacao/go.mod): definição do módulo `Consumer`
+- [`main.go`](conteudos/06-organizacao/main.go): ponto de entrada que consome o pacote `web` e lista os usuários
+- [`internal/domain/users.go`](conteudos/06-organizacao/internal/domain/users.go): definição da struct de domínio `Users`
+- [`pkg/web/users.go`](conteudos/06-organizacao/pkg/web/users.go): função `GetUsers()` responsável pela requisição HTTP e conversão JSON
 
-### Projeto: Jogo Clicker (`projetos/jogo-clicker/`)
+### Projeto: Jogo Clicker (`conteudos/projetos/jogo-clicker/`)
 
 Aplicação interativa de terminal (TUI) construída com a biblioteca [`github.com/rivo/tview`](https://github.com/rivo/tview):
 
-- [`clicker.go`](projetos/jogo-clicker/clicker.go): interface com botão de clique, contador de pontos, goroutine de atualização periódica e sincronização com `sync.Mutex`
-- [`go.mod`](projetos/jogo-clicker/go.mod) e [`go.sum`](projetos/jogo-clicker/go.sum): gerenciamento de dependências do módulo `clicker`
+- [`clicker.go`](conteudos/projetos/jogo-clicker/clicker.go): interface com botão de clique, contador de pontos, goroutine de atualização periódica e sincronização com `sync.Mutex`
+- [`go.mod`](conteudos/projetos/jogo-clicker/go.mod) e [`go.sum`](conteudos/projetos/jogo-clicker/go.sum): gerenciamento de dependências do módulo `clicker`
 
 ## Como executar
 
 ### Arquivos de estudo (`01-introducao` a `05-json`)
 
-Execute informando o diretório ou o arquivo desejado:
+Execute informando o diretório ou o arquivo desejado dentro de `conteudos/`:
 
 ```bash
-go run ./01-introducao/variaveis
-go run ./01-introducao/calculadora
-go run ./02-structs-e-ponteiros/ponteiro
-go run ./05-json
+go run ./conteudos/01-introducao/variaveis
+go run ./conteudos/01-introducao/calculadora
+go run ./conteudos/02-structs-e-ponteiros/ponteiro
+go run ./conteudos/05-json
 ```
 
 ### Módulo `06-organizacao`
 
 ```bash
-cd 06-organizacao
+cd conteudos/06-organizacao
 go run .
 ```
 
 ### Projeto `jogo-clicker`
 
 ```bash
-cd projetos/jogo-clicker
+cd conteudos/projetos/jogo-clicker
 go mod download
 go run .
+```
+
+## Site Interativo (React + GitHub Pages)
+
+Este repositório conta com um site interativo em React (`site/`) que oferece um laboratório prático para cada pasta dentro de `conteudos/` (`01-introducao` até `projetos/jogo-clicker`).
+
+- **GitHub Pages:** `https://rafaelmm16.github.io/Go-Lang/`
+- **Deploy automático:** configurado em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) a cada push na branch `main`.
+
+Para rodar o site localmente:
+
+```bash
+cd site
+npm install
+npm run dev
 ```
