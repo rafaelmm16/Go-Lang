@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FolderOpen, CheckCircle2, Circle, ArrowLeft, ArrowRight } from 'lucide-react';
 import { MODULES } from '../data/modules';
+import StudyKit from './StudyKit';
 
 export function ModuleHeader({ moduleId, completed, onToggleComplete }) {
   const mod = MODULES.find((m) => m.id === moduleId);
@@ -35,28 +36,31 @@ export function ModuleFooterNav({ moduleId }) {
   const next = idx < MODULES.length - 1 ? MODULES[idx + 1] : null;
 
   return (
-    <div className="page-nav-footer">
-      <div>
-        {prev ? (
-          <Link to={prev.path} className="btn">
-            <ArrowLeft size={15} />
-            Anterior: {prev.shortTitle}
-          </Link>
-        ) : (
-          <Link to="/" className="btn">
-            <ArrowLeft size={15} />
-            Voltar ao Início
-          </Link>
-        )}
+    <>
+      <StudyKit moduleId={moduleId} />
+      <div className="page-nav-footer">
+        <div>
+          {prev ? (
+            <Link to={prev.path} className="btn">
+              <ArrowLeft size={15} />
+              Anterior: {prev.shortTitle}
+            </Link>
+          ) : (
+            <Link to="/" className="btn">
+              <ArrowLeft size={15} />
+              Voltar ao Início
+            </Link>
+          )}
+        </div>
+        <div>
+          {next && (
+            <Link to={next.path} className="btn btn-primary">
+              Próximo: {next.shortTitle}
+              <ArrowRight size={15} />
+            </Link>
+          )}
+        </div>
       </div>
-      <div>
-        {next && (
-          <Link to={next.path} className="btn btn-primary">
-            Próximo: {next.shortTitle}
-            <ArrowRight size={15} />
-          </Link>
-        )}
-      </div>
-    </div>
+    </>
   );
 }

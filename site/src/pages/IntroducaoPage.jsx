@@ -171,9 +171,9 @@ export default function IntroducaoPage({ completed, onToggleComplete }) {
               <span className="pill pill-cyan">for true</span>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: 13.5, marginBottom: 16 }}>
-              Em Go não existe <code style={{ color: '#38bdf8' }}>while</code>: usamos{' '}
-              <code style={{ color: '#38bdf8' }}>for true</code> e saímos com{' '}
-              <code style={{ color: '#38bdf8' }}>break</code> quando{' '}
+              Em Go não existe <code>while</code>: usamos{' '}
+              <code>for true</code> e saímos com{' '}
+              <code>break</code> quando{' '}
               <code>indice &gt; {loopLimit}</code>.
             </p>
 
@@ -391,7 +391,7 @@ export default function IntroducaoPage({ completed, onToggleComplete }) {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#fb7185',
+                        color: '#c22538',
                         cursor: 'pointer',
                         display: 'inline-flex',
                       }}
@@ -471,7 +471,7 @@ export default function IntroducaoPage({ completed, onToggleComplete }) {
           <div className="card">
             <div className="card-header">
               <h2 className="card-title">
-                <Calculator size={18} color="#00add8" />
+                <Calculator size={18} color="#2e900d" />
                 Calculadora Interativa em Go
               </h2>
               <span className="pill pill-cyan">switch + float64</span>

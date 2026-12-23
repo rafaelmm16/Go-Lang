@@ -112,11 +112,11 @@ export default function CodeViewer({ title, code, highlightLines = [] }) {
     <div className="code-box">
       <div className="code-header">
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-          <FileCode2 size={14} color="#00add8" />
+          <FileCode2 size={14} color="#96d463" />
           {title}
         </span>
         <button className="btn btn-sm" onClick={handleCopy} type="button">
-          {copied ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+          {copied ? <Check size={13} color="#a7e352" /> : <Copy size={13} />}
           {copied ? 'Copiado!' : 'Copiar'}
         </button>
       </div>

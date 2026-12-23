@@ -15,7 +15,7 @@ export const MODULES = [
     id: '02-structs-e-ponteiros',
     path: '/02-structs-e-ponteiros',
     folder: 'conteudos/02-structs-e-ponteiros/',
-    shortTitle: 'Structs & Ponteiros',
+    shortTitle: 'Structs',
     title: '02. Structs e Ponteiros',
     description:
       'Modelagem de dados com structs, funções construtoras (NewUser), slices de structs e manipulação direta de memória com ponteiros (*int e &).',
@@ -27,7 +27,7 @@ export const MODULES = [
     id: '03-oop-go',
     path: '/03-oop-go',
     folder: 'conteudos/03-oop-go/',
-    shortTitle: 'OOP em Go',
+    shortTitle: 'OOP',
     title: '03. Orientação a Objetos em Go',
     description:
       'Métodos com ponteiro receptor (*Site) e polimorfismo implícito usando interfaces (Humano, Pessoa e Robo).',
@@ -39,7 +39,7 @@ export const MODULES = [
     id: '04-get-e-api',
     path: '/04-get-e-api',
     folder: 'conteudos/04-get-e-api/',
-    shortTitle: 'HTTP GET & APIs',
+    shortTitle: 'HTTP & API',
     title: '04. Requisições HTTP e APIs',
     description:
       'Consumo de APIs REST com net/http (http.Get), fechamento seguro com defer resp.Body.Close() e leitura do corpo com io.ReadAll.',
@@ -51,7 +51,7 @@ export const MODULES = [
     id: '05-json',
     path: '/05-json',
     folder: 'conteudos/05-json/',
-    shortTitle: 'JSON & Unmarshal',
+    shortTitle: 'JSON',
     title: '05. Manipulação de JSON',
     description:
       'Desserialização de payloads JSON para structs Go usando encoding/json (json.Unmarshal) e struct tags.',
@@ -72,10 +72,34 @@ export const MODULES = [
     accent: '#ec4899',
   },
   {
+    id: '07-concorrencia',
+    path: '/07-concorrencia',
+    folder: 'conteudos/07-concorrencia/',
+    shortTitle: 'Concorrência',
+    title: '07. Goroutines, WaitGroup & Channels',
+    description:
+      'Execução concorrente idiomática em Go com goroutines leves, sincronização via sync.WaitGroup e comunicação segura entre canais com select e timeout.',
+    tags: ['go func', 'sync.WaitGroup', 'chan', 'select'],
+    filesCount: 2,
+    accent: '#57a717',
+  },
+  {
+    id: '08-erros-e-testes',
+    path: '/08-erros-e-testes',
+    folder: 'conteudos/08-erros-e-testes/',
+    shortTitle: 'Erros & Testes',
+    title: '08. Tratamento de Erros e Testes',
+    description:
+      'Erros explícitos como valores (errors.New, %w, errors.Is) e testes automatizados com o padrão Table-Driven Tests usando o pacote nativo testing.',
+    tags: ['error', 'errors.Is', '%w', 'testing.T', 't.Run'],
+    filesCount: 3,
+    accent: '#2e900d',
+  },
+  {
     id: 'projetos',
     path: '/projetos',
     folder: 'conteudos/projetos/jogo-clicker/',
-    shortTitle: 'Jogo Clicker (TUI)',
+    shortTitle: 'Clicker TUI',
     title: 'Projeto: Jogo Clicker (TUI)',
     description:
       'Aplicação interativa de terminal construída com tview, goroutines para pontos automáticos e sincronização concorrente com sync.Mutex.',
@@ -576,5 +600,154 @@ func increasePoints(points *int, amount int, pointsLock *sync.Mutex) {
 \tpointsLock.Lock()
 \t*points += amount
 \tpointsLock.Unlock()
+}`,
+
+  goroutines: `package main
+
+import (
+\t"fmt"
+\t"sync"
+\t"time"
+)
+
+func worker(id int, tempo time.Duration, wg *sync.WaitGroup) {
+\tdefer wg.Done()
+\tfmt.Printf("[Worker %d] iniciando tarefa (%v)...\\n", id, tempo)
+\ttime.Sleep(tempo)
+\tfmt.Printf("[Worker %d] concluído!\\n", id)
+}
+
+func main() {
+\tvar wg sync.WaitGroup
+\ttempos := []time.Duration{
+\t\t300 * time.Millisecond,
+\t\t150 * time.Millisecond,
+\t\t220 * time.Millisecond,
+\t}
+
+\tinicio := time.Now()
+\tfor i, t := range tempos {
+\t\twg.Add(1)
+\t\tgo worker(i+1, t, &wg)
+\t}
+
+\twg.Wait()
+\tfmt.Printf("Todos os workers finalizaram em %v\\n", time.Since(inicio).Round(time.Millisecond))
+}`,
+
+  channels: `package main
+
+import (
+\t"fmt"
+\t"time"
+)
+
+func produtor(nome string, ch chan<- string, atraso time.Duration) {
+\ttime.Sleep(atraso)
+\tch <- fmt.Sprintf("Mensagem de %s (%v)", nome, atraso)
+}
+
+func main() {
+\tchAPI := make(chan string, 1)
+\tchCache := make(chan string, 1)
+
+\tgo produtor("API", chAPI, 250*time.Millisecond)
+\tgo produtor("Cache", chCache, 100*time.Millisecond)
+
+\tselect {
+\tcase msg := <-chCache:
+\t\tfmt.Println("Primeiro a responder:", msg)
+\tcase msg := <-chAPI:
+\t\tfmt.Println("Primeiro a responder:", msg)
+\tcase <-time.After(500 * time.Millisecond):
+\t\tfmt.Println("Timeout: nenhuma resposta a tempo")
+\t}
+}`,
+
+  erros: `package main
+
+import (
+\t"errors"
+\t"fmt"
+)
+
+var (
+\tErrSaldoInsuficiente = errors.New("saldo insuficiente")
+\tErrValorInvalido     = errors.New("valor deve ser maior que zero")
+)
+
+func Sacar(saldo, valor float64) (float64, error) {
+\tif valor <= 0 {
+\t\treturn saldo, fmt.Errorf("operação sacar: %w", ErrValorInvalido)
+\t}
+\tif valor > saldo {
+\t\treturn saldo, fmt.Errorf("saque de R$%.2f negado: %w", valor, ErrSaldoInsuficiente)
+\t}
+\treturn saldo - valor, nil
+}
+
+func main() {
+\tnovoSaldo, err := Sacar(100.0, 150.0)
+\tif err != nil {
+\t\tif errors.Is(err, ErrSaldoInsuficiente) {
+\t\t\tfmt.Println("Alerta de saldo:", err)
+\t\t\treturn
+\t\t}
+\t\tfmt.Println("Erro inesperado:", err)
+\t\treturn
+\t}
+\tfmt.Printf("Saque aprovado! Novo saldo: R$%.2f\\n", novoSaldo)
+}`,
+
+  testesCalc: `package testes
+
+import "errors"
+
+var ErrDivisaoPorZero = errors.New("divisão por zero")
+
+func Dividir(a, b float64) (float64, error) {
+\tif b == 0 {
+\t\treturn 0, ErrDivisaoPorZero
+\t}
+\treturn a / b, nil
+}`,
+
+  testesSuite: `package testes
+
+import (
+\t"errors"
+\t"testing"
+)
+
+func TestDividir(t *testing.T) {
+\tcasos := []struct {
+\t\tnome     string
+\t\ta, b     float64
+\t\tesperado float64
+\t\tquerErro bool
+\t}{
+\t\t{"divisão exata", 10, 2, 5, false},
+\t\t{"número decimal", 7.5, 3, 2.5, false},
+\t\t{"divisão negativa", -12, 4, -3, false},
+\t\t{"divisão por zero", 10, 0, 0, true},
+\t}
+
+\tfor _, tc := range casos {
+\t\tt.Run(tc.nome, func(t *testing.T) {
+\t\t\tgot, err := Dividir(tc.a, tc.b)
+\t\t\tif tc.querErro {
+\t\t\t\tif !errors.Is(err, ErrDivisaoPorZero) {
+\t\t\t\t\tt.Fatalf("esperava ErrDivisaoPorZero, recebeu: %v", err)
+\t\t\t\t}
+\t\t\t\treturn
+\t\t\t}
+\t\t\tif err != nil {
+\t\t\t\tt.Fatalf("erro inesperado: %v", err)
+\t\t\t}
+\t\t\tif got != tc.esperado {
+\t\t\t\tt.Errorf("Dividir(%v, %v) = %v; esperado %v", tc.a, tc.b, got, tc.esperado)
+\t\t\t}
+\t\t})
+\t}
 }`,
 };

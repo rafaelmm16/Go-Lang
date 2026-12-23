@@ -126,17 +126,17 @@ export default function StructsPonteirosPage({ completed, onToggleComplete }) {
               <div className={`mem-box ${justMutated ? 'mutated' : ''}`}>
                 <div className="mem-addr">0xc00001a080</div>
                 <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>main().i (int)</div>
-                <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--go-cyan-light)' }}>
+                <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--ink)' }}>
                   {ageInMemory}
                 </div>
               </div>
 
-              <ArrowRight size={20} color={usePointer ? '#10b981' : '#f59e0b'} />
+              <ArrowRight size={20} color={usePointer ? '#2e900d' : '#c97a16'} />
 
               <div className="mem-box">
                 <div className="mem-addr">{usePointer ? 'ponteiro *int' : 'nova cópia 0xc00001a098'}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>HappyBirth(...)</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: usePointer ? '#34d399' : '#fbbf24' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: usePointer ? '#2e900d' : '#a6620c' }}>
                   {usePointer ? 'Aponta para 0xc00001a080' : `Recebe cópia (${ageInMemory})`}
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function StructsPonteirosPage({ completed, onToggleComplete }) {
           <CodeViewer
             title="conteudos/02-structs-e-ponteiros/ponteiro/ponteiro.go"
             code={GO_SOURCES.ponteiro}
-            highlightLines={usePointer ? [11, 12, 27, 29] : []}
+            highlightLines={usePointer ? [11, 12, 26, 28] : []}
           />
         </div>
       ) : (
@@ -212,7 +212,7 @@ export default function StructsPonteirosPage({ completed, onToggleComplete }) {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
               {pessoas.map((p, idx) => (
                 <div key={idx} className="mem-box" style={{ padding: '8px 12px', fontSize: 12 }}>
-                  <span style={{ color: '#38bdf8' }}>Pessoa</span>
+                  <span style={{ color: '#2e900d', fontWeight: 600 }}>Pessoa</span>
                   {'{'}Nome: &quot;{p.Nome}&quot;, Idade: {p.Idade}
                   {'}'}
                 </div>

@@ -132,8 +132,8 @@ export default function OopPage({ completed, onToggleComplete }) {
                     <CheckCircle2 size={12} /> Humano
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: '#34d399' }}>✓ Fala(texto string)</div>
-                <div style={{ fontSize: 12, color: '#34d399', marginBottom: 10 }}>
+                <div style={{ fontSize: 12, color: '#2e900d' }}>✓ Fala(texto string)</div>
+                <div style={{ fontSize: 12, color: '#2e900d', marginBottom: 10 }}>
                   ✓ Sente(sentimento string)
                 </div>
                 <button
@@ -162,11 +162,11 @@ export default function OopPage({ completed, onToggleComplete }) {
                     )}
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: '#34d399' }}>✓ Fala(texto string)</div>
+                <div style={{ fontSize: 12, color: '#2e900d' }}>✓ Fala(texto string)</div>
                 <div
                   style={{
                     fontSize: 12,
-                    color: roboImplementsSente ? '#34d399' : '#fb7185',
+                    color: roboImplementsSente ? '#2e900d' : '#c22538',
                     marginBottom: 10,
                   }}
                 >
@@ -283,12 +283,12 @@ export default function OopPage({ completed, onToggleComplete }) {
             <div className="mem-box" style={{ marginBottom: 14 }}>
               <div className="mem-addr">Estado atual da struct Site</div>
               <div>
-                <span style={{ color: '#94a3b8' }}>Criador:</span>{' '}
-                <strong style={{ color: '#38bdf8' }}>&quot;{site.Criador}&quot;</strong>
+                <span style={{ color: 'var(--text-muted)' }}>Criador:</span>{' '}
+                <strong style={{ color: 'var(--ink)' }}>&quot;{site.Criador}&quot;</strong>
               </div>
               <div>
-                <span style={{ color: '#94a3b8' }}>URL:</span>{' '}
-                <strong style={{ color: '#34d399' }}>&quot;{site.URL}&quot;</strong>
+                <span style={{ color: 'var(--text-muted)' }}>URL:</span>{' '}
+                <strong style={{ color: '#2e900d' }}>&quot;{site.URL}&quot;</strong>
               </div>
             </div>
 

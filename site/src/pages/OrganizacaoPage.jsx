@@ -103,7 +103,7 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
       <div className="grid-3" style={{ marginBottom: 20 }}>
         <div className="card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-            <Package size={16} color="#00add8" />
+            <Package size={16} color="#2e900d" />
             <strong>go.mod (Consumer)</strong>
           </div>
           <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -112,7 +112,7 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
         </div>
         <div className="card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-            <Lock size={16} color="#ec4899" />
+            <Lock size={16} color="#151814" />
             <strong>internal/domain</strong>
           </div>
           <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -122,7 +122,7 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
         </div>
         <div className="card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-            <Layers size={16} color="#10b981" />
+            <Layers size={16} color="#57a717" />
             <strong>pkg/web</strong>
           </div>
           <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -135,7 +135,7 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <FolderTree size={18} color="#ec4899" />
+              <FolderTree size={18} color="#2e900d" />
               Explorador de Arquivos &amp; Fluxo
             </h2>
             <button
@@ -162,16 +162,16 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '10px 14px',
-                    borderRadius: 10,
-                    border: `1px solid ${active ? '#00add8' : 'var(--border)'}`,
-                    background: active ? 'var(--go-cyan-glow)' : 'var(--bg-secondary)',
-                    color: 'var(--text-primary)',
+                    borderRadius: 14,
+                    border: `1px solid ${active ? 'var(--green-core)' : 'var(--border)'}`,
+                    background: active ? 'var(--green-soft)' : 'var(--bg-subtle)',
+                    color: 'var(--ink)',
                     cursor: 'pointer',
                     textAlign: 'left',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 13 }}>
-                    <FileCode2 size={15} color={active ? '#38bdf8' : '#64748b'} />
+                    <FileCode2 size={15} color={active ? '#2e900d' : '#888c87'} />
                     {f.id}
                   </span>
                   <span className="pill" style={{ fontSize: 11 }}>{f.badge}</span>
@@ -194,10 +194,10 @@ export default function OrganizacaoPage({ completed, onToggleComplete }) {
                 style={{
                   fontSize: 12.5,
                   padding: '7px 10px',
-                  borderRadius: 8,
-                  border: `1px solid ${flowIdx === i ? '#10b981' : 'var(--border)'}`,
-                  background: flowIdx === i ? 'rgba(16, 185, 129, 0.12)' : 'transparent',
-                  color: flowIdx >= i ? 'var(--text-primary)' : 'var(--text-muted)',
+                  borderRadius: 12,
+                  border: `1px solid ${flowIdx === i ? 'var(--green-core)' : 'var(--border)'}`,
+                  background: flowIdx === i ? 'var(--green-soft)' : 'transparent',
+                  color: flowIdx >= i ? 'var(--ink)' : 'var(--text-muted)',
                 }}
               >
                 {step.label}

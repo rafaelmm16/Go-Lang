@@ -69,7 +69,7 @@ export default function JsonPage({ completed, onToggleComplete }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <FileJson size={18} color="#f59e0b" />
+              <FileJson size={18} color="#2e900d" />
               Payload JSON (Editável)
             </h2>
             <div style={{ display: 'flex', gap: 6 }}>
@@ -118,8 +118,8 @@ export default function JsonPage({ completed, onToggleComplete }) {
           </div>
 
           <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 14 }}>
-            Note como a tag <code style={{ color: '#fbbf24' }}>`json:&quot;Age&quot;`</code> (com A
-            maiúsculo) e <code style={{ color: '#38bdf8' }}>`json:&quot;name&quot;`</code> mapeiam
+            Note como a tag <code>`json:&quot;Age&quot;`</code> (com A
+            maiúsculo) e <code>`json:&quot;name&quot;`</code> mapeiam
             exatamente as chaves do JSON para os campos exportados da struct Go.
           </p>
 
@@ -128,26 +128,26 @@ export default function JsonPage({ completed, onToggleComplete }) {
               {parsed.map((u, idx) => (
                 <div key={idx} className="mem-box" style={{ padding: 12 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <strong style={{ color: '#38bdf8' }}>users[{idx}]</strong>
+                    <strong style={{ color: '#2e900d' }}>users[{idx}]</strong>
                     <span className="pill" style={{ fontSize: 11 }}>ID: {u.id ?? '""'}</span>
                   </div>
                   <div style={{ fontSize: 12.5, lineHeight: 1.6 }}>
                     <div>
-                      <span style={{ color: '#64748b' }}>Name:</span> &quot;{u.name ?? ''}&quot;
+                      <span style={{ color: 'var(--text-muted)' }}>Name:</span> &quot;{u.name ?? ''}&quot;
                     </div>
                     <div>
-                      <span style={{ color: '#64748b' }}>Age:</span> &quot;{u.Age ?? ''}&quot;
+                      <span style={{ color: 'var(--text-muted)' }}>Age:</span> &quot;{u.Age ?? ''}&quot;
                     </div>
                     <div>
-                      <span style={{ color: '#64748b' }}>CreatedAt:</span> {u.createdAt ?? '0001-01-01T00:00:00Z'}
+                      <span style={{ color: 'var(--text-muted)' }}>CreatedAt:</span> {u.createdAt ?? '0001-01-01T00:00:00Z'}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="mem-box" style={{ borderColor: '#f43f5e', marginBottom: 16 }}>
-              <span style={{ color: '#fb7185', fontSize: 12.5 }}>{parseError}</span>
+            <div className="mem-box" style={{ borderColor: '#d9384a', background: '#fdecef', marginBottom: 16 }}>
+              <span style={{ color: '#c22538', fontSize: 12.5 }}>{parseError}</span>
             </div>
           )}
 

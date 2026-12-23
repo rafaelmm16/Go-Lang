@@ -118,7 +118,7 @@ export default function ApiPage({ completed, onToggleComplete }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <Globe size={18} color="#10b981" />
+              <Globe size={18} color="#2e900d" />
               Cliente HTTP GET Interativo
             </h2>
             {status && (
@@ -192,7 +192,7 @@ export default function ApiPage({ completed, onToggleComplete }) {
                 className={`mem-box ${stage >= s.step ? 'mutated' : ''}`}
                 style={{ padding: 10 }}
               >
-                <div style={{ fontSize: 12, fontWeight: 700, color: stage >= s.step ? '#34d399' : '#94a3b8' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: stage >= s.step ? '#2e900d' : 'var(--text-secondary)' }}>
                   {s.title}
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{s.sub}</div>

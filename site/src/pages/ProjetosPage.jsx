@@ -64,7 +64,7 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <Gamepad2 size={18} color="#f43f5e" />
+              <Gamepad2 size={18} color="#2e900d" />
               Simulador TUI (rivo/tview)
             </h2>
             <span className={`pill ${mutexLockedBy ? 'pill-amber' : 'pill-green'}`}>
@@ -76,9 +76,9 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
           {/* TUI Screen */}
           <div
             style={{
-              background: '#020617',
-              border: '2px solid #334155',
-              borderRadius: 12,
+              background: '#151814',
+              border: '1px solid rgba(21, 24, 20, 0.14)',
+              borderRadius: 20,
               overflow: 'hidden',
               fontFamily: 'var(--font-mono)',
               marginBottom: 16,
@@ -86,17 +86,17 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
           >
             <div
               style={{
-                background: '#0f172a',
-                padding: '8px 14px',
-                borderBottom: '1px solid #334155',
+                background: '#1f241d',
+                padding: '9px 14px',
+                borderBottom: '1px solid rgba(255,255,255,0.08)',
                 fontSize: 12,
-                color: '#94a3b8',
+                color: '#a4aaa2',
                 display: 'flex',
                 justifyContent: 'space-between',
               }}
             >
               <span>$ cd conteudos/projetos/jogo-clicker &amp;&amp; go run .</span>
-              <span style={{ color: goroutineRunning ? '#34d399' : '#fbbf24' }}>
+              <span style={{ color: goroutineRunning ? '#96d463' : '#f6c465' }}>
                 {goroutineRunning ? '● goroutine ativa' : '⏸ pausada'}
               </span>
             </div>
@@ -110,7 +110,7 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
             >
               <div
                 style={{
-                  borderRight: '1px solid #1e293b',
+                  borderRight: '1px solid rgba(255,255,255,0.08)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -118,10 +118,10 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
                   padding: 20,
                 }}
               >
-                <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6 }}>
+                <div style={{ fontSize: 11, color: '#888c87', marginBottom: 6 }}>
                   tview.TextView
                 </div>
-                <div style={{ fontSize: 28, fontWeight: 800, color: '#38bdf8' }}>
+                <div style={{ fontSize: 28, fontWeight: 700, color: '#a7e352', fontVariantNumeric: 'tabular-nums' }}>
                   Pontos: {points}
                 </div>
               </div>
@@ -135,23 +135,23 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
                   padding: 20,
                 }}
               >
-                <div style={{ fontSize: 11, color: '#64748b', marginBottom: 10 }}>
+                <div style={{ fontSize: 11, color: '#888c87', marginBottom: 10 }}>
                   tview.Button
                 </div>
                 <button
                   type="button"
                   onClick={handleManualClick}
                   style={{
-                    background: '#00add8',
-                    color: '#020617',
+                    background: 'linear-gradient(135deg, #57a717, #96d463)',
+                    color: '#151814',
                     fontFamily: 'var(--font-mono)',
-                    fontWeight: 800,
-                    fontSize: 13,
-                    padding: '12px 16px',
-                    border: '2px solid #7dd3fc',
-                    borderRadius: 6,
+                    fontWeight: 700,
+                    fontSize: 12.5,
+                    padding: '11px 16px',
+                    border: 'none',
+                    borderRadius: 9999,
                     cursor: 'pointer',
-                    boxShadow: '0 0 20px rgba(0, 173, 216, 0.35)',
+                    boxShadow: '0 6px 20px rgba(150, 212, 99, 0.28)',
                   }}
                 >
                   [ Clique para ganhar pontos ]
@@ -178,11 +178,11 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
           <div className="grid-2" style={{ gap: 10, marginBottom: 16 }}>
             <div className="mem-box">
               <div className="mem-addr">Cliques manuais (+1)</div>
-              <strong style={{ fontSize: 20, color: '#38bdf8' }}>{manualClicks}</strong>
+              <strong style={{ fontSize: 22, color: 'var(--ink)' }}>{manualClicks}</strong>
             </div>
             <div className="mem-box">
               <div className="mem-addr">Ticks da goroutine (+10/s)</div>
-              <strong style={{ fontSize: 20, color: '#34d399' }}>
+              <strong style={{ fontSize: 22, color: '#2e900d' }}>
                 {autoTicks} ({autoTicks * 10} pts)
               </strong>
             </div>
@@ -195,7 +195,7 @@ export default function ProjetosPage({ completed, onToggleComplete }) {
             >
               <Zap size={12} /> Log de sincronização (sync.Mutex)
             </div>
-            <div style={{ fontSize: 12, lineHeight: 1.65, color: '#cbd5e1', maxHeight: 165, overflowY: 'auto' }}>
+            <div style={{ fontSize: 12, lineHeight: 1.65, color: 'var(--text-secondary)', maxHeight: 165, overflowY: 'auto' }}>
               {events.map((ev, i) => (
                 <div key={i} style={{ opacity: Math.max(0.45, 1 - i * 0.08) }}>
                   {ev}

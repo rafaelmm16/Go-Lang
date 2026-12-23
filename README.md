@@ -57,6 +57,17 @@ Go-Lang/
 │   │   └── pkg/
 │   │       └── web/
 │   │           └── users.go
+│   ├── 07-concorrencia/
+│   │   ├── goroutines/
+│   │   │   └── main.go
+│   │   └── channels/
+│   │       └── main.go
+│   ├── 08-erros-e-testes/
+│   │   ├── erros/
+│   │   │   └── main.go
+│   │   └── testes/
+│   │       ├── calc.go
+│   │       └── calc_test.go
 │   └── projetos/
 │       └── jogo-clicker/
 │           ├── go.mod
@@ -121,6 +132,20 @@ Exemplo de aplicação modularizada seguindo convenções de diretórios Go (`in
 - [`internal/domain/users.go`](conteudos/06-organizacao/internal/domain/users.go): definição da struct de domínio `Users`
 - [`pkg/web/users.go`](conteudos/06-organizacao/pkg/web/users.go): função `GetUsers()` responsável pela requisição HTTP e conversão JSON
 
+### 7. Concorrência (`conteudos/07-concorrencia/`)
+
+| Arquivo | Descrição |
+| --- | --- |
+| [`goroutines/main.go`](conteudos/07-concorrencia/goroutines/main.go) | Execução concorrente de workers com goroutines e sincronização via `sync.WaitGroup` |
+| [`channels/main.go`](conteudos/07-concorrencia/channels/main.go) | Comunicação com channels, bloco `select` e timeout com `time.After` |
+
+### 8. Tratamento de Erros e Testes (`conteudos/08-erros-e-testes/`)
+
+| Arquivo | Descrição |
+| --- | --- |
+| [`erros/main.go`](conteudos/08-erros-e-testes/erros/main.go) | Erros sentinela (`errors.New`), wrapping com `fmt.Errorf("%w")` e verificação via `errors.Is` |
+| [`testes/calc.go`](conteudos/08-erros-e-testes/testes/calc.go) e [`calc_test.go`](conteudos/08-erros-e-testes/testes/calc_test.go) | Testes automatizados no padrão Table-Driven Tests com `testing.T` e `t.Run` |
+
 ### Projeto: Jogo Clicker (`conteudos/projetos/jogo-clicker/`)
 
 Aplicação interativa de terminal (TUI) construída com a biblioteca [`github.com/rivo/tview`](https://github.com/rivo/tview):
@@ -139,6 +164,10 @@ go run ./conteudos/01-introducao/variaveis
 go run ./conteudos/01-introducao/calculadora
 go run ./conteudos/02-structs-e-ponteiros/ponteiro
 go run ./conteudos/05-json
+go run ./conteudos/07-concorrencia/goroutines
+go run ./conteudos/07-concorrencia/channels
+go run ./conteudos/08-erros-e-testes/erros
+go test -v ./conteudos/08-erros-e-testes/testes
 ```
 
 ### Módulo `06-organizacao`

@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {
-  Home,
+  LayoutGrid,
   BookOpen,
   Cpu,
   Boxes,
   Globe,
   FileJson,
   FolderTree,
+  Zap,
+  FlaskConical,
   Gamepad2,
-  CheckCircle2,
   Menu,
   X,
   ExternalLink,
+  CheckCircle2,
 } from 'lucide-react';
 import { MODULES } from '../data/modules';
 
@@ -23,75 +25,120 @@ const ICONS = {
   '04-get-e-api': Globe,
   '05-json': FileJson,
   '06-organizacao': FolderTree,
+  '07-concorrencia': Zap,
+  '08-erros-e-testes': FlaskConical,
   projetos: Gamepad2,
 };
 
 export default function Layout({ completedIds, children }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const total = MODULES.length;
   const doneCount = completedIds.length;
   const pct = Math.round((doneCount / total) * 100);
 
   return (
-    <div className="app-shell">
-      <header className="mobile-header">
-        <Link to="/" className="brand" onClick={() => setSidebarOpen(false)}>
-          <div className="brand-logo">Go</div>
-          <div>
-            <div className="brand-title">Go-Lang Interativo</div>
-            <div className="brand-subtitle">{doneCount}/{total} módulos</div>
+    <div className="tendr-shell">
+      {/* Top Pill Navigation Bar */}
+      <header className="topbar">
+        <div className="topbar-left">
+          <Link
+            to="/"
+            className="brand-mark"
+            title="Go-Lang Interativo — Visão Geral"
+            onClick={() => setDrawerOpen(false)}
+          >
+            <img src="./favicon.svg" alt="Go-Lang" width={40} height={40} style={{ display: 'block', borderRadius: 13 }} />
+          </Link>
+
+          <nav className="topnav-pills" aria-label="Navegação principal">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => `topnav-pill ${isActive ? 'active' : ''}`}
+            >
+              <LayoutGrid size={14} />
+              <span>Visão Geral</span>
+            </NavLink>
+
+            {MODULES.map((mod) => {
+              const isDone = completedIds.includes(mod.id);
+              return (
+                <NavLink
+                  key={mod.id}
+                  to={mod.path}
+                  className={({ isActive }) => `topnav-pill ${isActive ? 'active' : ''}`}
+                >
+                  <span>{mod.shortTitle}</span>
+                  {isDone && <span className="topnav-done-dot" aria-label="Concluído" />}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="topbar-right">
+          <div className="topbar-progress-chip">
+            <span className="pulse-dot" />
+            <span>
+              <strong>
+                {doneCount}/{total}
+              </strong>{' '}
+              concluídos ({pct}%)
+            </span>
           </div>
-        </Link>
-        <button
-          type="button"
-          className="menu-btn"
-          aria-label="Abrir menu"
-          onClick={() => setSidebarOpen((v) => !v)}
-        >
-          {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label="Abrir navegação"
+            onClick={() => setDrawerOpen((v) => !v)}
+          >
+            {drawerOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </header>
 
+      {/* Mobile Drawer */}
       <div
-        className={`sidebar-backdrop ${sidebarOpen ? 'open' : ''}`}
-        onClick={() => setSidebarOpen(false)}
+        className={`mobile-drawer-backdrop ${drawerOpen ? 'open' : ''}`}
+        onClick={() => setDrawerOpen(false)}
       />
-
-      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-header">
-          <Link to="/" className="brand" onClick={() => setSidebarOpen(false)}>
-            <div className="brand-logo">Go</div>
+      <aside className={`mobile-drawer ${drawerOpen ? 'open' : ''}`}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }} onClick={() => setDrawerOpen(false)}>
+            <span className="brand-mark">
+              <img src="./favicon.svg" alt="Go-Lang" width={40} height={40} style={{ display: 'block', borderRadius: 13 }} />
+            </span>
             <div>
-              <div className="brand-title">Go-Lang</div>
-              <div className="brand-subtitle">Laboratório Interativo</div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>Go-Lang</div>
+              <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                {doneCount}/{total} módulos ({pct}%)
+              </div>
             </div>
           </Link>
+          <button
+            type="button"
+            className="rail-btn"
+            aria-label="Fechar menu"
+            onClick={() => setDrawerOpen(false)}
+          >
+            <X size={16} />
+          </button>
         </div>
 
-        <div className="sidebar-progress">
-          <div className="progress-label">
-            <span>Progresso</span>
-            <strong>
-              {doneCount}/{total} ({pct}%)
-            </strong>
-          </div>
-          <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: 6, overflowY: 'auto', flex: 1 }}>
           <NavLink
             to="/"
             end
-            className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-            onClick={() => setSidebarOpen(false)}
+            className={({ isActive }) => `topnav-pill ${isActive ? 'active' : ''}`}
+            style={{ justifyContent: 'space-between' }}
+            onClick={() => setDrawerOpen(false)}
           >
-            <Home size={16} />
-            <span className="nav-item-text">Visão Geral</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <LayoutGrid size={15} />
+              Visão Geral
+            </span>
           </NavLink>
-
-          <div className="nav-section-label">Pastas do Repositório</div>
 
           {MODULES.map((mod) => {
             const Icon = ICONS[mod.id] || BookOpen;
@@ -100,34 +147,80 @@ export default function Layout({ completedIds, children }) {
               <NavLink
                 key={mod.id}
                 to={mod.path}
-                className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) => `topnav-pill ${isActive ? 'active' : ''}`}
+                style={{ justifyContent: 'space-between' }}
+                onClick={() => setDrawerOpen(false)}
               >
-                <Icon size={16} style={{ flexShrink: 0 }} />
-                <span className="nav-item-text">
-                  <span>{mod.shortTitle}</span>
-                  <span className="nav-item-folder">{mod.folder}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <Icon size={15} />
+                  {mod.shortTitle}
                 </span>
-                {isDone && <CheckCircle2 size={15} className="nav-done-dot" />}
+                {isDone && <CheckCircle2 size={14} color="#57a717" />}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="sidebar-footer">
-          <a
-            href="https://github.com/rafaelmm16/Go-Lang"
-            target="_blank"
-            rel="noreferrer"
-            className="github-link"
-          >
-            <ExternalLink size={15} />
-            rafaelmm16/Go-Lang
-          </a>
-        </div>
+        <a
+          href="https://github.com/rafaelmm16/Go-Lang"
+          target="_blank"
+          rel="noreferrer"
+          className="btn"
+          style={{ width: '100%' }}
+        >
+          <ExternalLink size={14} />
+          rafaelmm16/Go-Lang
+        </a>
       </aside>
 
-      <main className="main-content">{children}</main>
+      {/* Main Shell Body: Left Circular Icon Rail + Content */}
+      <div className="shell-body">
+        <aside className="icon-rail" aria-label="Atalhos dos módulos">
+          <div className="rail-stack">
+            <NavLink
+              to="/"
+              end
+              title="Visão Geral"
+              className={({ isActive }) => `rail-btn ${isActive ? 'active' : ''}`}
+            >
+              <LayoutGrid size={17} />
+            </NavLink>
+
+            {MODULES.map((mod) => {
+              const Icon = ICONS[mod.id] || BookOpen;
+              const isDone = completedIds.includes(mod.id);
+              return (
+                <NavLink
+                  key={mod.id}
+                  to={mod.path}
+                  title={mod.title}
+                  className={({ isActive }) => `rail-btn ${isActive ? 'active' : ''}`}
+                >
+                  <Icon size={17} />
+                  {isDone && <span className="rail-done-pip" />}
+                </NavLink>
+              );
+            })}
+          </div>
+
+          <div className="rail-stack">
+            <a
+              href="https://github.com/rafaelmm16/Go-Lang"
+              target="_blank"
+              rel="noreferrer"
+              className="rail-btn"
+              title="Repositório no GitHub"
+            >
+              <ExternalLink size={16} />
+            </a>
+            <div className="rail-avatar" title={`Progresso: ${pct}%`}>
+              {pct}%
+            </div>
+          </div>
+        </aside>
+
+        <main className="main-content">{children}</main>
+      </div>
     </div>
   );
 }

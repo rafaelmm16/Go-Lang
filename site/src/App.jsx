@@ -8,6 +8,8 @@ import OopPage from './pages/OopPage';
 import ApiPage from './pages/ApiPage';
 import JsonPage from './pages/JsonPage';
 import OrganizacaoPage from './pages/OrganizacaoPage';
+import ConcorrenciaPage from './pages/ConcorrenciaPage';
+import ErrosTestesPage from './pages/ErrosTestesPage';
 import ProjetosPage from './pages/ProjetosPage';
 
 const STORAGE_KEY = 'golang-interativo-progress-v1';
@@ -53,7 +55,13 @@ export default function App() {
         <Routes>
           <Route
             path="/"
-            element={<Home completedIds={completedIds} onResetProgress={resetProgress} />}
+            element={
+              <Home
+                completedIds={completedIds}
+                onToggleComplete={toggleComplete}
+                onResetProgress={resetProgress}
+              />
+            }
           />
           <Route
             path="/01-introducao"
@@ -105,6 +113,24 @@ export default function App() {
             element={
               <OrganizacaoPage
                 completed={completedIds.includes('06-organizacao')}
+                onToggleComplete={toggleComplete}
+              />
+            }
+          />
+          <Route
+            path="/07-concorrencia"
+            element={
+              <ConcorrenciaPage
+                completed={completedIds.includes('07-concorrencia')}
+                onToggleComplete={toggleComplete}
+              />
+            }
+          />
+          <Route
+            path="/08-erros-e-testes"
+            element={
+              <ErrosTestesPage
+                completed={completedIds.includes('08-erros-e-testes')}
                 onToggleComplete={toggleComplete}
               />
             }
